@@ -12,4 +12,3 @@ CLAUDE.md
 # other
 .env*
 !.env.example
-.aider*

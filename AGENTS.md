@@ -1,6 +1,6 @@
-# CLAUDE.md
+# AGENTS.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+This file provides guidance to AI coding agents when working with code in this repository.
 
 ## Project overview
 
@@ -12,33 +12,33 @@ Production: <https://kisentech.net> (Cloudflare Workers static assets).
 
 | File | Purpose |
 |---|---|
-| `index.html` | English version of the site — served at `/` |
-| `ja.html` | Japanese version of the site — served at `/ja` |
-| `kisentech-logo.svg` | Wordmark (dark fill `#231815`) — inlined into both HTML files |
-| `kisentech-icon.svg` | Square "k." mark — favicon. Cropped tighter than the 400×400 export and theme-adaptive; see Favicon below |
-| `kisentech-icon.png` | Square 400×400 mark — `og:image`/`twitter:image`, JSON-LD `logo`, and PNG favicon fallback |
-| `GitHub_Invertocat_*.svg`, `InBug-White.png`, `LI-In-Bug.png` | Social icons, dark/light pairs |
-| `wrangler.jsonc` | Cloudflare Workers deploy config |
-| `.assetsignore` | Files excluded from the deploy |
+| `public/index.html` | English version of the site — served at `/` |
+| `public/ja.html` | Japanese version of the site — served at `/ja` |
+| `kisentech-logo.svg` | Wordmark source (dark fill `#231815`) — inlined into both HTML files (kept at repo root, not deployed) |
+| `public/kisentech-icon.svg` | Square "k." mark — favicon. Cropped tighter than the 400×400 export and theme-adaptive; see Favicon below |
+| `public/kisentech-icon.png` | Square 400×400 mark — `og:image`/`twitter:image`, JSON-LD `logo`, and PNG favicon fallback |
+| `public/GitHub_Invertocat_*.svg`, `public/InBug-White.png`, `public/LI-In-Bug.png` | Social icons, dark/light pairs |
+| `wrangler.jsonc` | Cloudflare Workers deploy config (`assets.directory: "./public"`) |
+| `public/.assetsignore` | Files excluded from the `public/` deploy (e.g. `.DS_Store`) |
 
 ## Running the site
 
 ```bash
-npx serve .   # prints the local URL
+npx serve public   # prints the local URL
 ```
 
-`serve` does clean URLs, matching production: `/` serves `index.html`, `/ja` serves `ja.html`.
+`serve` does clean URLs, matching production: `/` serves `public/index.html`, `/ja` serves `public/ja.html`.
 
-Use it rather than `open index.html` (file://) or `python3 -m http.server` — the language switcher uses absolute paths (`/ja`, `/`), which 404 or fail under both. Everything else on the page renders fine under file://.
+Use it rather than `open public/index.html` (file://) or `python3 -m http.server` — the language switcher uses absolute paths (`/ja`, `/`), which 404 or fail under both. Everything else on the page renders fine under file://.
 
 ## Deployment
 
-Cloudflare Workers static assets, configured by `wrangler.jsonc` (`assets.directory: "./"`). `.assetsignore` keeps docs and config out of the deploy.
+Cloudflare Workers static assets, configured by `wrangler.jsonc` (`assets.directory: "./public"`). Only files inside `public/` are deployed, keeping `.git/`, docs, and config out of production by design. `public/.assetsignore` excludes `.DS_Store`.
 
 Three things that are easy to get wrong:
 
 - **Clean URLs are automatic.** `/index.html` 307-redirects to `/`, `/ja.html` to `/ja`. Link to `/` and `/ja` — never the `.html` forms, or every internal navigation takes a redirect hop.
-- **`robots.txt` is Cloudflare-managed and is NOT in this repo.** It is injected at the edge and blocks AI *training* crawlers (GPTBot, ClaudeBot, CCBot, Google-Extended, and others) while allowing search and AI *retrieval* bots. Adding a static `robots.txt` here would take over that path and silently delete those blocks. Change the policy in the Cloudflare dashboard instead.
+- **`robots.txt` is NOT in this repo.** Cloudflare's managed `robots.txt` / AI crawler blocking is disabled, so `/robots.txt` returns 404 — meaning all search, AI retrieval, and AI training crawlers are allowed by default (per RFC 9309). Manage any future bot policy in the Cloudflare dashboard or by adding a static `robots.txt` intentionally.
 - **Referenced assets must be committed** or they 404 in production while working fine locally. `kisentech-icon.png` is referenced four times per page (favicon, `og:image`, `twitter:image`, JSON-LD `logo`).
 
 ## Architecture

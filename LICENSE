@@ -12,11 +12,11 @@ Where a file appears in more than one section, the narrower grant controls.
 The MIT License (reproduced in full at the end of this file) applies to the
 implementation of this site:
 
-  * the markup structure, stylesheets, and scripts in `index.html` and
-    `ja.html` — including the theme tokens, the FOUC-prevention and
+  * the markup structure, stylesheets, and scripts in `public/index.html` and
+    `public/ja.html` — including the theme tokens, the FOUC-prevention and
     theme-toggle scripts, and the layout CSS;
-  * `wrangler.jsonc`, `.assetsignore`, `.gitignore`;
-  * `README.md`, `CLAUDE.md`.
+  * `wrangler.jsonc`, `public/.assetsignore`, `.gitignore`;
+  * `README.md`, `AGENTS.md`.
 
 It does not extend to the page copy or to the brand assets those files
 reference or embed. See section 2.
@@ -30,8 +30,8 @@ Copyright (c) 2026 kisentech (Takuya Kisen). All rights reserved.
 No license is granted to the following, under the MIT License in section 1 or
 otherwise:
 
-  * `kisentech-logo.svg`, `kisentech-icon.svg`, `kisentech-icon.png`;
-  * the wordmark path data inlined into `index.html` and `ja.html`;
+  * `kisentech-logo.svg`, `public/kisentech-icon.svg`, `public/kisentech-icon.png`;
+  * the wordmark path data inlined into `public/index.html` and `public/ja.html`;
   * the name "kisentech", the kisentech wordmark, and the square "k." mark,
     whether registered or not;
   * the textual content of the pages in both languages — headings, body copy,
@@ -56,9 +56,9 @@ does not own them and cannot sublicense them. They are included only to link
 to the owner's profiles on those platforms, and their use is governed by each
 owner's brand guidelines, not by this file:
 
-  * `GitHub_Invertocat_Black.svg`, `GitHub_Invertocat_White.svg`
+  * `public/GitHub_Invertocat_Black.svg`, `public/GitHub_Invertocat_White.svg`
     — GitHub, Inc. — https://github.com/logos
-  * `InBug-White.png`, `LI-In-Bug.png`
+  * `public/InBug-White.png`, `public/LI-In-Bug.png`
     — LinkedIn Corporation — https://brand.linkedin.com/policies
 
 If you fork this repository, obtain these assets from their owners under those
