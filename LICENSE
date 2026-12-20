@@ -16,7 +16,7 @@ implementation of this site:
     `ja.html` — including the theme tokens, the FOUC-prevention and
     theme-toggle scripts, and the layout CSS;
   * `wrangler.jsonc`, `.assetsignore`, `.gitignore`;
-  * `README.md`, `CLAUDE.md`.
+  * `README.md`, `AGENTS.md`.
 
 It does not extend to the page copy or to the brand assets those files
 reference or embed. See section 2.
