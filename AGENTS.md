@@ -12,28 +12,28 @@ Production: <https://kisentech.net> (Cloudflare Workers static assets).
 
 | File | Purpose |
 |---|---|
-| `index.html` | English version of the site — served at `/` |
-| `ja.html` | Japanese version of the site — served at `/ja` |
-| `kisentech-logo.svg` | Wordmark (dark fill `#231815`) — inlined into both HTML files |
-| `kisentech-icon.svg` | Square "k." mark — favicon. Cropped tighter than the 400×400 export and theme-adaptive; see Favicon below |
-| `kisentech-icon.png` | Square 400×400 mark — `og:image`/`twitter:image`, JSON-LD `logo`, and PNG favicon fallback |
-| `GitHub_Invertocat_*.svg`, `InBug-White.png`, `LI-In-Bug.png` | Social icons, dark/light pairs |
-| `wrangler.jsonc` | Cloudflare Workers deploy config |
-| `.assetsignore` | Files excluded from the deploy |
+| `public/index.html` | English version of the site — served at `/` |
+| `public/ja.html` | Japanese version of the site — served at `/ja` |
+| `kisentech-logo.svg` | Wordmark source (dark fill `#231815`) — inlined into both HTML files (kept at repo root, not deployed) |
+| `public/kisentech-icon.svg` | Square "k." mark — favicon. Cropped tighter than the 400×400 export and theme-adaptive; see Favicon below |
+| `public/kisentech-icon.png` | Square 400×400 mark — `og:image`/`twitter:image`, JSON-LD `logo`, and PNG favicon fallback |
+| `public/GitHub_Invertocat_*.svg`, `public/InBug-White.png`, `public/LI-In-Bug.png` | Social icons, dark/light pairs |
+| `wrangler.jsonc` | Cloudflare Workers deploy config (`assets.directory: "./public"`) |
+| `public/.assetsignore` | Files excluded from the `public/` deploy (e.g. `.DS_Store`) |
 
 ## Running the site
 
 ```bash
-npx serve .   # prints the local URL
+npx serve public   # prints the local URL
 ```
 
-`serve` does clean URLs, matching production: `/` serves `index.html`, `/ja` serves `ja.html`.
+`serve` does clean URLs, matching production: `/` serves `public/index.html`, `/ja` serves `public/ja.html`.
 
-Use it rather than `open index.html` (file://) or `python3 -m http.server` — the language switcher uses absolute paths (`/ja`, `/`), which 404 or fail under both. Everything else on the page renders fine under file://.
+Use it rather than `open public/index.html` (file://) or `python3 -m http.server` — the language switcher uses absolute paths (`/ja`, `/`), which 404 or fail under both. Everything else on the page renders fine under file://.
 
 ## Deployment
 
-Cloudflare Workers static assets, configured by `wrangler.jsonc` (`assets.directory: "./"`). `.assetsignore` keeps docs and config out of the deploy.
+Cloudflare Workers static assets, configured by `wrangler.jsonc` (`assets.directory: "./public"`). Only files inside `public/` are deployed, keeping `.git/`, docs, and config out of production by design. `public/.assetsignore` excludes `.DS_Store`.
 
 Three things that are easy to get wrong:
 

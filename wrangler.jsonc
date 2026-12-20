@@ -4,6 +4,6 @@
   "name": "kisentech-page",
   "compatibility_date": "2026-07-14",
   "assets": {
-    "directory": "./"
+    "directory": "./public"
   }
 }
