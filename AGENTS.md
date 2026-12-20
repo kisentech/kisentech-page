@@ -38,7 +38,7 @@ Cloudflare Workers static assets, configured by `wrangler.jsonc` (`assets.direct
 Three things that are easy to get wrong:
 
 - **Clean URLs are automatic.** `/index.html` 307-redirects to `/`, `/ja.html` to `/ja`. Link to `/` and `/ja` — never the `.html` forms, or every internal navigation takes a redirect hop.
-- **`robots.txt` is Cloudflare-managed and is NOT in this repo.** It is injected at the edge and blocks AI *training* crawlers (GPTBot, ClaudeBot, CCBot, Google-Extended, and others) while allowing search and AI *retrieval* bots. Adding a static `robots.txt` here would take over that path and silently delete those blocks. Change the policy in the Cloudflare dashboard instead.
+- **`robots.txt` is NOT in this repo.** Cloudflare's managed `robots.txt` / AI crawler blocking is disabled, so `/robots.txt` returns 404 — meaning all search, AI retrieval, and AI training crawlers are allowed by default (per RFC 9309). Manage any future bot policy in the Cloudflare dashboard or by adding a static `robots.txt` intentionally.
 - **Referenced assets must be committed** or they 404 in production while working fine locally. `kisentech-icon.png` is referenced four times per page (favicon, `og:image`, `twitter:image`, JSON-LD `logo`).
 
 ## Architecture

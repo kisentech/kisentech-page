@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <script>(function(){var t=localStorage.getItem('theme');var d=t||((window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');document.documentElement.setAttribute('data-theme',d);}());</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>kisentech — AEM Tech Lead &amp; Software Engineering | Takuya Kisen</title>
-  <meta name="description" content="kisentech — Adobe Experience Manager (AEM) development, AEMaaCS migration, and technical leadership by Takuya Kisen, an enterprise engineer based in Japan.">
+  <title>kisentech — Software Engineering &amp; AEM Tech Lead | Takuya Kisen</title>
+  <meta name="description" content="kisentech — Software engineering, Adobe Experience Manager (AEM) development &amp; cloud migration, and AI-assisted engineering by Takuya Kisen, based in Japan.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="kisentech">
-  <meta property="og:title" content="kisentech — AEM Tech Lead &amp; Software Engineering | Takuya Kisen">
-  <meta property="og:description" content="kisentech — Adobe Experience Manager (AEM) development, AEMaaCS migration, and technical leadership by Takuya Kisen, an enterprise engineer based in Japan.">
+  <meta property="og:title" content="kisentech — Software Engineering &amp; AEM Tech Lead | Takuya Kisen">
+  <meta property="og:description" content="kisentech — Software engineering, Adobe Experience Manager (AEM) development &amp; cloud migration, and AI-assisted engineering by Takuya Kisen, based in Japan.">
   <meta property="og:url" content="https://kisentech.net/">
   <meta property="og:image" content="https://kisentech.net/kisentech-icon.png">
   <meta property="og:image:width" content="400">
@@ -18,8 +18,8 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="ja_JP">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="kisentech — AEM Tech Lead &amp; Software Engineering | Takuya Kisen">
-  <meta name="twitter:description" content="kisentech — Adobe Experience Manager (AEM) development, AEMaaCS migration, and technical leadership by Takuya Kisen, an enterprise engineer based in Japan.">
+  <meta name="twitter:title" content="kisentech — Software Engineering &amp; AEM Tech Lead | Takuya Kisen">
+  <meta name="twitter:description" content="kisentech — Software engineering, Adobe Experience Manager (AEM) development &amp; cloud migration, and AI-assisted engineering by Takuya Kisen, based in Japan.">
   <meta name="twitter:image" content="https://kisentech.net/kisentech-icon.png">
   <meta name="twitter:image:alt" content="The kisentech logo">
   <link rel="canonical" href="https://kisentech.net/">
@@ -37,7 +37,7 @@
         "@id": "https://kisentech.net/#takuya-kisen",
         "name": "Takuya Kisen",
         "alternateName": "気仙 拓也",
-        "jobTitle": "Adobe Experience Manager (AEM) Tech Lead & Full-Stack Engineer",
+        "jobTitle": "Software Engineer & AEM Tech Lead",
         "url": "https://kisentech.net/",
         "email": "mailto:takuya@kisentech.net",
         "address": {
@@ -53,7 +53,6 @@
           "Java",
           "JavaScript",
           "TypeScript",
-          "React",
           "SQL",
           "GraphQL",
           "AWS",
@@ -101,15 +100,15 @@
     }
 
     :root {
-      --bg: #0a1026;
+      --bg: #0d1430;
       --surface: #1a1d27;
-      --border: #666c80;
+      --border: rgba(226, 232, 240, 0.16);
       --accent: #5b8dee;
       --accent2: #a78bfa;
       --text: #e2e8f0;
       --muted: #8892a4;
       --hero-footer-bg: #0a1026;
-      --experience-bg: #090e21;
+      --experience-bg: #070c1c;
       --radius: 12px;
       color-scheme: dark;
     }
@@ -126,7 +125,7 @@
     /* ── Nav ── */
     /* ── Hero ── */
     .hero {
-      min-height: 100vh;
+      min-height: 84vh;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -194,6 +193,28 @@
       outline-offset: 3px;
     }
 
+    .hero-nav {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 2rem;
+      font-size: .85rem;
+    }
+
+    .hero-nav a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+
+    .hero-nav a:hover {
+      color: var(--text);
+    }
+
+    .hero-nav a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
     .hero-business-name {
       display: inline-flex;
       align-items: center;
@@ -215,7 +236,7 @@
     /* ── Section wrapper ── */
     section {
       padding: 6rem 2rem;
-      max-width: 1100px;
+      max-width: 920px;
       margin: 0 auto;
     }
 
@@ -253,27 +274,26 @@
     }
 
     /* ── Services ── */
-    .services-grid {
+    .service-item {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
+      grid-template-columns: 240px 1fr;
+      gap: 2rem;
+      padding: 2rem 0;
+      border-top: 1px solid var(--border);
     }
 
-    .service-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.75rem;
+    .service-item:first-child {
+      border-top: none;
+      padding-top: 0;
     }
 
-    .service-card h3 {
-      font-size: 1.05rem;
+    .service-item h3 {
+      font-size: 1rem;
       font-weight: 700;
       color: var(--text);
-      margin-bottom: .75rem;
     }
 
-    .service-card p {
+    .service-item p {
       color: var(--muted);
       font-size: .9rem;
     }
@@ -371,21 +391,8 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .profile-meta {
-      margin-top: 3rem;
-      padding-top: 2rem;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.25rem 3rem;
-      font-size: .9rem;
-      color: var(--muted);
-    }
-
-    .profile-meta strong {
-      color: var(--text);
-      font-weight: 600;
-      margin-right: .4rem;
+    .timeline-group-title + .timeline-item {
+      border-top: none;
     }
 
     /* ── Contact ── */
@@ -552,7 +559,7 @@
     [data-theme="light"] {
       --bg: #ffffff;
       --surface: #ffffff;
-      --border: #7a86a0;
+      --border: rgba(26, 29, 39, 0.15);
       --text: #1a1d27;
       --muted: #5a6478;
       --accent: #3b6fd4;
@@ -568,13 +575,8 @@
 
 
     /* ── Responsive ── */
-    @media (max-width: 768px) {
-      .services-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
     @media (max-width: 640px) {
+      .service-item,
       .timeline-item {
         grid-template-columns: 1fr;
         gap: .5rem;
@@ -609,9 +611,9 @@
   <div class="hero">
     <h1 class="hero-name">
       <span class="hero-name-text">Takuya Kisen</span>
-      <span class="hero-role">Adobe Experience Manager (AEM) Tech Lead &amp; Full-Stack Engineer</span>
+      <span class="hero-role">Software Engineer &amp; AEM Tech Lead</span>
     </h1>
-    <p>15+ years in enterprise &amp; banking IT. Helping organizations modernize AEM platforms, migrate to AEM as a Cloud Service, and lead complex web deliveries &mdash; remotely from Hakodate, Japan (JST).</p>
+    <p>15+ years in enterprise &amp; banking IT. Building and modernizing AEM platforms &mdash; from full-stack development to AEM as a Cloud Service migrations. Based in Hakodate, Japan (JST / UTC+9), available for async-friendly remote work.</p>
     <p class="hero-business-name">Doing business as<span class="visually-hidden">kisentech</span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 282.43 43.78" width="282.43" height="43.78" aria-hidden="true"><path d="M0,0h7.51v25.44h5.95l5.45-9.19h8.93l-8.33,12.96,9.43,14.02h-8.93l-6.7-10.68h-5.81v10.68H0V0Z"/><path d="M42.29,23.35h-10.39v-7.1h17.91v19.87h10.39v7.1h-17.91v-19.87ZM46.75.02h7.58v12.02h-7.58V.02Z"/><path d="M63.89,34.08h8.23c.36,2.4,2.42,3.5,5.5,3.5,2.3,0,4.2-.79,4.2-2.38,0-1.37-1.49-1.85-2.83-2.06l-5.45-.89c-5.35-.86-8.5-3.89-8.5-8.11,0-5.16,4.75-8.54,11.54-8.54s12.02,3.29,12.43,8.95h-8.23c-.24-1.82-2.18-2.76-4.39-2.76s-3.7.89-3.7,2.18c0,.98.89,1.73,2.81,2.06l5.45.96c5.71,1.01,8.54,3.77,8.54,7.85,0,5.4-4.82,8.93-11.98,8.93-7.56,0-13.3-3.62-13.63-9.7Z"/><path d="M93.21,29.95c0-8.64,6.34-14.35,14.52-14.35,8.62,0,14.09,6.19,14.09,14.38v1.94h-21.36c.77,3.38,3.43,5.35,7.27,5.35,2.83,0,5.04-1.08,5.71-3.1h8.23c-1.82,6.29-7.06,9.6-13.85,9.6-8.88,0-14.62-5.66-14.62-13.83ZM100.7,26.83h13.9c-1.01-2.9-3.31-4.73-6.91-4.73s-5.98,1.78-6.98,4.73Z"/><path d="M126.07,16.25h7.51v3.14c1.42-2.45,4.58-3.74,8.42-3.74,7.25,0,11.76,4.32,11.76,11.09v16.49h-7.51v-14.5c0-3.72-2.06-5.95-5.95-5.95-3.48,0-6.46,1.87-6.72,6.29v14.16h-7.51v-26.98Z"/><path d="M168.43,23.35h-10.39v-7.1h10.39V1.37h7.51v14.88h10.39v7.1h-10.39v19.87h-7.51v-19.87Z"/><path d="M189.98,29.95c0-8.64,6.34-14.35,14.52-14.35,8.62,0,14.09,6.19,14.09,14.38v1.94h-21.36c.77,3.38,3.43,5.35,7.27,5.35,2.83,0,5.04-1.08,5.71-3.1h8.23c-1.82,6.29-7.06,9.6-13.85,9.6-8.88,0-14.62-5.66-14.62-13.83ZM197.46,26.83h13.9c-1.01-2.9-3.31-4.73-6.91-4.73s-5.98,1.78-6.99,4.73Z"/><path d="M222.21,29.71c0-8.3,5.86-14.09,14.35-14.09,7.56,0,13.08,4.56,13.92,11.35h-8.26c-.65-2.64-2.81-4.25-5.66-4.25-4.08,0-6.79,2.76-6.79,6.98s2.71,6.98,6.79,6.98c2.86,0,5.04-1.66,5.69-4.37h8.23c-.82,6.84-6.31,11.45-13.92,11.45-8.5,0-14.35-5.81-14.35-14.07Z"/><path d="M254.73,0h7.51v19.39c1.42-2.45,4.58-3.74,8.42-3.74,7.22,0,11.76,4.34,11.76,11.09v16.49h-7.51v-14.5c0-3.72-2.06-5.95-5.95-5.95-3.48,0-6.46,1.87-6.72,6.29v14.16h-7.51V0Z"/></svg></p>
     <div class="social-links">
       <a href="https://github.com/kisentech" class="social-link icon-only" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
@@ -624,25 +626,29 @@
       </a>
     </div>
     <a href="#contact" class="hero-cta">Get in touch</a>
+    <nav class="hero-nav" aria-label="Page sections">
+      <a href="#services">Services</a>
+      <a href="#experience">Experience</a>
+    </nav>
   </div>
 
   <!-- Services -->
   <section id="services">
     <p class="section-label">Services</p>
     <h2>How I Can Help</h2>
-    <p class="sub">Available for long-term remote contracts (Japan &amp; global) as well as spot technical advisory.</p>
-    <div class="services-grid">
-      <div class="service-card">
+    <p class="sub">Available for long-term remote contracts as well as project-based engagements and short-term advisory.</p>
+    <div class="service-list">
+      <div class="service-item">
         <h3>AEM Cloud Migration</h3>
-        <p>End-to-end planning and execution for migrating from AEM On-premise or Managed Services (AMS) to AEM as a Cloud Service (AEMaaCS), including architecture adjustments and Dispatcher refactoring.</p>
+        <p>End-to-end migration from AEM On-premise or Managed Services (AMS) to AEM as a Cloud Service (AEMaaCS) &mdash; covering migration planning, architecture review, and hands-on implementation.</p>
       </div>
-      <div class="service-card">
-        <h3>Full-Stack AEM Engineering</h3>
-        <p>Hands-on development across the AEM stack &mdash; Java, Apache Sling, custom components, templates, workflows, TypeScript/React frontends, SaaS &amp; headless CMS integrations, and AWS/Linux infrastructure.</p>
+      <div class="service-item">
+        <h3>Full-Stack AEM Engineering &amp; Tech Lead</h3>
+        <p>Custom AEM development across frontend and backend, third-party integrations, and infrastructure design, alongside technical scoping and architecture reviews backed by large-scale enterprise experience.</p>
       </div>
-      <div class="service-card">
-        <h3>Tech Lead &amp; Advisory</h3>
-        <p>Technical leadership, architecture and code reviews, estimation, and bilingual (JP/EN) bridging between business stakeholders, design agencies, and engineering teams.</p>
+      <div class="service-item">
+        <h3>AI-Assisted Engineering &amp; Local LLM</h3>
+        <p>Actively using frontier models (such as Claude) for AI-assisted development in production work to accelerate delivery without sacrificing architecture or code quality. Also hands-on with local LLM evaluation and deployment, available for feasibility studies and PoCs in privacy-sensitive environments.</p>
       </div>
     </div>
   </section>
@@ -661,22 +667,21 @@
             Providing dedicated, long-term engineering support and technical advisory for enterprise clients under continuous contracts.
           </p>
           <ul class="desc-list">
-            <li>Full-stack AEM development (Java/Sling backend &amp; modern frontend): custom components, templates, and workflows</li>
-            <li>Migration from AEM Managed Services (AMS) to AEM as a Cloud Service (AEMaaCS)</li>
-            <li>Marketing page architecture and AEM content authoring support</li>
+            <li>Built and customized full-stack AEM components, templates, and workflows (Java/Sling backend &amp; modern frontend)</li>
+            <li>Executed migrations from AEM Managed Services (AMS) to AEM as a Cloud Service (AEMaaCS)</li>
+            <li>Supported marketing page architecture and AEM content authoring</li>
           </ul>
           <ul class="tags">
+            <li class="tag">AEM as a Cloud Service (AEMaaCS)</li>
+            <li class="tag">AEM Managed Services (AMS)</li>
             <li class="tag">AEM On-premise</li>
-            <li class="tag">AEM Managed Service</li>
-            <li class="tag">AEM as a Cloud Service</li>
             <li class="tag">Java</li>
             <li class="tag">Apache Sling</li>
-            <li class="tag">HTML</li>
-            <li class="tag">CSS, SCSS, LESS</li>
-            <li class="tag">JavaScript</li>
             <li class="tag">TypeScript</li>
+            <li class="tag">JavaScript</li>
             <li class="tag">AWS</li>
-            <li class="tag">Claude Code</li>
+            <li class="tag">AI Coding Agents</li>
+            <li class="tag">Local LLM</li>
           </ul>
         </div>
       </div>
@@ -684,28 +689,23 @@
       <div class="timeline-item">
         <div class="timeline-year">2019 — 2024</div>
         <div class="timeline-content">
-          <h3>AEM Tech Lead &amp; Project Manager</h3>
-          <span class="timeline-role">Enterprise Banking Web Platform &middot; Major Japanese SIer</span>
+          <h3>Adobe Experience Manager (AEM) Developer</h3>
           <ul class="desc-list">
-            <li>Served as both Project Manager and AEM Tech Lead for a major Japanese bank's web platform</li>
-            <li>Led a 12-engineer team within a 50-person, &yen;300M+ full-scale CMS-to-AEM migration (UI redesign, custom backend, and AWS/Linux scaling for 10x+ content growth)</li>
-            <li>Handled AEM environment upgrades, Apache/Dispatcher tuning, third-party SaaS &amp; headless CMS integrations, and load/E2E testing (k6, Playwright)</li>
+            <li>Built, maintained, and upgraded enterprise AEM environments</li>
+            <li>Architected and delivered custom AEM solutions, third-party integrations, and platform enhancements</li>
+            <li>Led AEM engineering teams and coordinated delivery across external vendors</li>
           </ul>
           <ul class="tags">
             <li class="tag">AEM On-premise</li>
             <li class="tag">Java</li>
             <li class="tag">Apache Sling</li>
             <li class="tag">Jackrabbit Oak</li>
-            <li class="tag">HTML</li>
-            <li class="tag">CSS</li>
             <li class="tag">JavaScript</li>
-            <li class="tag">React</li>
-            <li class="tag">MySQL</li>
             <li class="tag">GraphQL</li>
-            <li class="tag">Apache httpd</li>
             <li class="tag">AEM Dispatcher</li>
-            <li class="tag">Linux</li>
             <li class="tag">AWS</li>
+            <li class="tag">Linux</li>
+            <li class="tag">MySQL</li>
             <li class="tag">Playwright</li>
             <li class="tag">k6</li>
           </ul>
@@ -715,11 +715,9 @@
       <div class="timeline-item">
         <div class="timeline-year">2010 — 2019</div>
         <div class="timeline-content">
-          <h3>Banking Systems Engineer &amp; Team Lead</h3>
-          <span class="timeline-role">Core Banking &amp; Internal Systems &middot; Financial Institution IT Subsidiary</span>
+          <h3>Banking Systems Developer</h3>
           <ul class="desc-list">
-            <li>Full-lifecycle development (requirements through release) of core banking and internal operational systems for a government-affiliated financial institution</li>
-            <li>Worked across backend and frontend; served as team lead in projects of up to 200 members</li>
+            <li>Delivered full-lifecycle development and maintenance (requirements through release) for core banking and internal operational systems</li>
           </ul>
           <ul class="tags">
             <li class="tag">C#</li>
@@ -734,17 +732,13 @@
       </div>
 
     </div>
-    <div class="profile-meta">
-      <span><strong>Languages:</strong> Japanese (Native), English (Business &middot; TOEIC 875)</span>
-      <span><strong>Location:</strong> Hakodate, Hokkaido, Japan (JST &middot; Remote)</span>
-    </div>
   </section>
 
   </main>
 
   <!-- Footer -->
   <footer id="contact">
-    <p class="footer-message">Open to long-term remote contracts and spot technical advisory.</p>
+    <p class="footer-message">Open to long-term remote contracts, project-based work, and short-term advisory.</p>
     <a href="mailto:takuya@kisentech.net" class="email-link">
       takuya@kisentech.net
     </a>
