@@ -1,0 +1,9 @@
+# Security headers for Cloudflare Workers static assets.
+# Note: Strict-Transport-Security and X-Content-Type-Options are already set at the Cloudflare edge.
+# IMPORTANT: If you edit either inline <script> in public/index.html or public/ja.html,
+# recalculate its SHA-256 hash and update script-src below.
+/*
+  Content-Security-Policy: default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-u5o4/MEKm2filq2Sz6j3o6ITVpoI5SffyNRErP0Fvbg=' 'sha256-gulLbombSaPL9vJo6rCTm+dLVYWabwejscqB/fAMERo='; frame-ancestors 'none'; base-uri 'none'; form-action 'none'
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
