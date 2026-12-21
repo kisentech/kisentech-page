@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
-  <script>(function(){var t=localStorage.getItem('theme');var d=t||((window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');document.documentElement.setAttribute('data-theme',d);}());</script>
+  <script>(function(){var t;try{t=localStorage.getItem('theme');}catch(e){}var d=(t==='dark'||t==='light')?t:((window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');document.documentElement.setAttribute('data-theme',d);}());</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>kisentech — Software Engineering &amp; AEM Tech Lead | Takuya Kisen</title>
   <meta name="description" content="kisentech — Software engineering, Adobe Experience Manager (AEM) development &amp; cloud migration, and AI-assisted engineering by Takuya Kisen, based in Japan.">
@@ -750,6 +750,15 @@
       var toggle = document.getElementById('themeToggle');
       var mql = window.matchMedia('(prefers-color-scheme: dark)');
 
+      function getStoredTheme() {
+        try {
+          var v = localStorage.getItem('theme');
+          return (v === 'dark' || v === 'light') ? v : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
       function syncPressed() {
         toggle.setAttribute('aria-pressed', document.documentElement.getAttribute('data-theme') === 'dark' ? 'true' : 'false');
       }
@@ -757,13 +766,15 @@
 
       toggle.addEventListener('click', function () {
         var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-        localStorage.setItem('theme', next);
+        try {
+          localStorage.setItem('theme', next);
+        } catch (e) {}
         document.documentElement.setAttribute('data-theme', next);
         syncPressed();
       });
 
       mql.addEventListener('change', function (e) {
-        if (!localStorage.getItem('theme')) {
+        if (!getStoredTheme()) {
           document.documentElement.setAttribute('data-theme', e.matches ? 'dark' : 'light');
           syncPressed();
         }
